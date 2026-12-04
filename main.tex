@@ -157,6 +157,46 @@
 \textbf{Hoja de campo:} \texttt{hojas\_campo/equipo\_CCEG.png} (apuntes base en \texttt{hojas\_campo/apuntes\_equipo\_CCEG\_SOAP\_REST.txt})
 
 \clearpage
+
+%============================================================
+% INFORME DEL EQUIPO 4: LMRT
+%============================================================
+\section{Equipo LMRT --- RPC, gRPC y RMI}
+
+\textbf{Fecha:} 26/11/2026 y 03/12/2026 (iniciada el 26/11 y completada el 03/12 con el integrante restante) \quad \textbf{Duración:} 30 min \quad \textbf{Tiempo asignado $T$:} 30 min
+
+\begin{tabularx}{\linewidth}{|C{0.9cm}|L{3.4cm}|C{1.1cm}|Y|}
+	\hline
+	\rowcolor{uteqBlue}\hdr{D} & \hdr{Dimensión (peso)} & \hdr{Nivel} & \hdr{Evidencia concreta observada} \\
+	\hline
+	D1 & Cumplimiento de la guía (10) & 4 & Los cuatro integrantes (Belinda Toaquiza en RPC/SGRA, Allison Mera en gRPC/RTV, Eduardo Reinoso en Java RMI/SSDC y Byron Loor en llamadas bloqueantes y no bloqueantes) cubrieron todos los ejes de la guía: conceptos, demostraciones locales, decisiones CAP/PACELC, análisis de fallos, conclusiones y referencias (iniciada el 26/11/2026 y completada el 03/12/2026). \\
+	\hline
+	D2 & Fundamentación conceptual (20) & 4 & Muy buena precisión técnica en los cuatro bloques: contrato compartido, \emph{stub} y serialización en RPC (diap.~2), contrato \texttt{.proto} sobre HTTP/2 y \emph{deadlines} en gRPC (diap.~7--11), registro en puerto 1099, \texttt{RemoteException} y \texttt{\$Proxy0} en RMI (diap.~12--13), diferencia entre \texttt{send()} y \texttt{sendAsync()} (diap.~17), y rigor al aclarar cuándo no corresponde asignar etiquetas CAP/PACELC sin réplicas (diap.~5 y~15). \\
+	\hline
+	D3 & Desarrollo técnico y demostración (15) & 4 & Los cuatro integrantes respaldaron su exposición con demos locales ejecutables en dos procesos: JSON-RPC~2.0 en Python (\texttt{servidor.py}/\texttt{cliente.py}, diap.~3), gRPC en Java con \emph{deadline} de 3~s (diap.~8), Java RMI conversor Celsius--Fahrenheit mostrando \texttt{jdk.proxy1.\$Proxy0} (diap.~13) y \texttt{HttpClient} en modo bloqueante/no bloqueante probando \emph{timeout} de 3~s frente a una respuesta lenta de 5~s (diap.~18). \\
+	\hline
+	D4 & Análisis crítico y recomendación (20) & 3 & Muy buenas lecciones técnicas por bloque (medición local p95 de 47,4~ms en RTV y clave de idempotencia tipo Stripe en diap.~9 y~11; comparación con Redis \texttt{EXPIRE} y conclusión honesta de no usar RMI en SSDC en diap.~16). Sin embargo, el cuarto bloque se planteó sobre un modelo genérico (\texttt{Servicio A} $\rightarrow$ \texttt{Servicio B}) sin aterrizarlo a un proyecto del curso, todos los fallos fueron hipotéticos y faltó una tabla comparativa unificada entre RPC, gRPC y RMI al cierre. \\
+	\hline
+	D5 & Comunicación oral y visual (25) & 4 & Diapositivas limpias, uniformes y bien numeradas con identificación clara de cada expositor, buena claridad técnica y respuestas acertadas sobre \emph{deadlines} e idempotencia. Solo se observaron detalles menores en los diagramas de las diapositivas~4 y~14 (etiquetas ligeramente pegadas a los bordes) y el hecho de haberse completado en dos fechas por la ausencia inicial de un integrante. \\
+	\hline
+	D6 & Fuentes y créditos (10) & 4 & Presentaron 15 referencias sólidas y bien formateadas (diap.~23--27), incluyendo artículos recientes de ACM/Springer (2022--2025) con DOI y documentación oficial de gRPC, Stripe, Oracle Java~17/21, Redis, Moodle y Microsoft Azure, citadas a lo largo de la presentación. \\
+	\hline
+\end{tabularx}
+
+\textbf{Nota sugerida:}
+\begin{align*}
+	\text{Nota} &= \frac{10 \cdot n_1 + 20 \cdot n_2 + 15 \cdot n_3 + 20 \cdot n_4 + 25 \cdot n_5 + 10 \cdot n_6}{4} \times \frac{10}{100} \\
+	&= \frac{10(4) + 20(4) + 15(4) + 20(3) + 25(4) + 10(4)}{4} \times \frac{10}{100} \\
+	&= \frac{380}{4} \times \frac{10}{100} = \mathbf{9.5}
+\end{align*}
+
+\textbf{Fortaleza:} Excelente consistencia práctica al lograr que los cuatro integrantes presentaran demostraciones locales ejecutables en distintos mecanismos (JSON-RPC en Python, gRPC en Java, Java RMI y \texttt{HttpClient} con \emph{timeout}), junto con un rigor técnico sobresaliente al usar métricas reales del propio proyecto (p95 de 47,4~ms en RTV; 52 controladores y 254 \emph{endpoints} en SSDC) y al evitar sobredimensionar garantías de CAP/PACELC sin réplicas.
+
+\textbf{Mejora:} Conectar el cuarto bloque (llamadas bloqueantes y no bloqueantes) con un proyecto concreto del curso en lugar de un modelo genérico \texttt{A} $\rightarrow$ \texttt{B}, incorporar una tabla comparativa directa al cierre entre RPC, gRPC y RMI (contrato, serialización, acoplamiento de lenguaje y casos de uso) y añadir una diapositiva explícita de declaración de uso de inteligencia artificial.
+
+\textbf{Hoja de campo:} \texttt{hojas\_campo/equipo\_LMRT.jpg} (apuntes base en \texttt{hojas\_campo/apuntes\_equipo\_LMRT\_RPC\_gRPC\_RMI.txt})
+
+\clearpage
 %============================================================
 % FIN DE BLOQUES
 %============================================================

@@ -1,0 +1,29 @@
+Exposicion - RPC, gRPC y RMI (Propuestas de distribucion)
+Grupo: LMRT (Belinda Toaquiza, Allison Mera, Eduardo Reinoso, Byron Loor)
+Fecha: 26/11/2026 (inicio) y 03/12/2026 (cierre con el integrante que faltaba)
+
+- Integrante 1 (Belinda Toaquiza - RPC y JSON-RPC en SGRA)
+Explico bien que es RPC, el contrato compartido, el stub y la serializacion.
+Buena demo local en Python con JSON-RPC 2.0 en dos procesos (servidor.py y cliente.py) probando un docente encontrado y otro sin asignacion.
+Bien aterrizada la propuesta en SGRA separando la consulta en un servicio academico y fue clara al decir que sin replicas no se puede demostrar CP/AP ni L/C. Tambien planteo un fallo de reinicio del servicio y lo comparo con Moodle + Scheduler.
+
+- Integrante 2 (Allison Mera - gRPC en RTV)
+Explico claro lo del contrato .proto que genera el stub en cliente y servidor sobre HTTP/2 y Protocol Buffers.
+Hizo demo en Java (ServidorTurnos y ClienteTurnos) consultando placa GSA-1234 con llamada unaria y deadline de 3 segundos.
+Buen dato propio del proyecto RTV (p95 de 47.4 ms en REST con 10 usuarios) para proponer pasar AutorizarInspeccion a gRPC. Muy buena la parte del fallo cuando vence el deadline pero el servidor ya guardo, explicando idempotencia con el ejemplo de Stripe.
+
+- Integrante 3 (Eduardo Reinoso - Java RMI en SSDC)
+Bien explicado RMI con el registro en puerto 1099 (rebind, lookup y llamada remota) y RemoteException.
+Demo local en Java (conversor Celsius a Fahrenheit, 25 C -> 77 F) mostrando en consola que el cliente recibe el stub ($Proxy0) y el calculo corre en el servidor.
+En SSDC dio datos reales del repo (52 controladores, 254 endpoints) y analizo el fallo si se reinicia el servicio y se pierden los codigos en memoria (ConcurrentHashMap), comparando con Redis EXPIRE y concluyendo honestamente que mejor sin RMI.
+
+- Integrante 4 (Byron Loor - Llamadas bloqueantes y no bloqueantes)
+Explico bien la diferencia entre send(), sendAsync() y join() en HttpClient de Java.
+Hizo demo local con servidor y cliente en modo bloqueante y no bloqueante, probando /respuesta (HTTP 200) y /lenta (servidor tarda 5 s y el cliente corta por timeout a los 3 s).
+Lo unico es que esta parte la dejo en un modelo generico (Cliente -> Servicio A -> Servicio B por HTTP/JSON) en vez de aplicarla a un proyecto del curso como hicieron los otros tres.
+
+- Detalles / mejoras
+Muy bien que los 4 hicieron demo ejecutable y citaron 15 fuentes buenas (articulos ACM/Springer 2022-2025 y docs oficiales).
+Como mejoras: al final falto una tabla comparando directo RPC vs gRPC vs RMI, el bloque 4 quedo muy generico (sin proyecto del curso), los fallos fueron todos hipoteticos y falto lamina de uso de IA. Tambien en las diapos 4 y 14 hay un par de textos que rozan los cuadros del diagrama.
+
+Muy buena exposicion, nota arriba de 9 (9.5).
