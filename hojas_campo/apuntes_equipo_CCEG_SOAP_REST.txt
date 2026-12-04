@@ -1,0 +1,26 @@
+Exposicion 2 - Servicios web SOAP y REST
+Grupo: CCEG (Kevin Garcia, Joseph Calderon, Juliana Emanuel)
+Fecha: 03/12/2026 | 9:35 - 10:05
+
+- Integrante 1 (Kevin Garcia - REST en RTV y conceptos de REST)
+Muy buena explicacion de GET para consultar el estado del turno sin modificar nada.
+Bien la idea de evolucion con bandeja de salida (outbox), cola y base de lectura.
+La demo en Spring Boot + PostgreSQL estuvo muy buena: probo GET /api/consulta/turnos/82 con 200 para turno propio, 404 si es ajeno y tambien 401/403.
+Bien explicado CAP y PACELC y la frase de que "informar no equivale a autorizar", aclarando que eso es de la arquitectura y no de REST. Tambien se vio claro en las diapos el tema de crear registros con POST (201/400) y la importancia de la idempotencia en reintentos.
+
+- Integrante 2 (Joseph Calderon - SOAP en SSDC)
+Explico bien la propuesta de validar titulos con SOAP y WSDL, y mostro el ejemplo de XML de solicitud y respuesta (TEST-001 -> VALIDO).
+Buena la regla de que si hay timeout, fallo de conexion o SOAP Fault no significa que el titulo sea invalido.
+A nivel de codigo/demo si me quedo debiendo, porque todo fue ejemplo teorico/hipotetico y no ejecuto prueba.
+
+- Integrante 3 (Juliana Emanuel - SOAP en CLAB y cierre)
+Explico el flujo de validacion de reservas en CLAB con WSDL y si hizo prueba local en SOAP 1.1 (solicitud RES-123): con datos completos dio HTTP 200 y sin horaFin dio HTTP 500 con SOAP Fault.
+Buena idea la de que un rechazo no es lo mismo que una caida del servicio.
+Al final dio bien cuando conviene SOAP (si piden WSDL) vs REST y el ejemplo de Microsoft Places, aunque la comparacion final pudo ser un poco mas completa.
+
+- Detalles / mejoras
+Lo principal es que las demos quedaron un poco desiguales porque la parte de Joseph no tuvo prueba ejecutada, y lo de idempotencia en POST y timeouts quedo solo propuesto.
+En las diapos, buen diseno y claras, pero en las ultimas 4 se quedo pegado el numero de pagina "15", en la 10 un texto se monta un poco en la flecha y en la de uso de IA (diapo 20) falto incluir a Joseph.
+Las fuentes bien (10 refs buenas de W3C, CAP, PACELC), aunque en varias diapos no pusieron la cita abajo.
+
+En general muy buena exposicion, arriba de 9 (aprox 9.4).

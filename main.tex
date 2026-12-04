@@ -35,15 +35,15 @@
 \begin{center}
 	{\Large\bfseries\color{uteqBlue} Informe de coevaluación de exposiciones}\\[4pt]
 	{\large Aplicaciones Distribuidas (ISR-701) --- GA-EXP-02 - FORM}\\[4pt]
-	Evaluador: Luis Jeremy Jaramillo Acosta \quad $\cdot$ \quad Equipo: EJPZ (WebSockets, TCP y UDP) \quad $\cdot$ \quad Fecha de la sesión: 26/11/2026
+	Evaluador: Luis Jeremy Jaramillo Acosta \quad $\cdot$ \quad Equipo: EJPZ (WebSockets, TCP y UDP) \quad $\cdot$ \quad Sesiones: 26/11/2026 y 03/12/2026
 \end{center}
 
 %============================================================
-% INFORME DE UN EQUIPO
+% INFORME DEL EQUIPO 1: CGHL
 %============================================================
 \section{Equipo CGHL --- Computación paralela (síncrona, asunción, - hilos)}
 
-\textbf{Hora de inicio:} 08:30 \quad \textbf{Hora de fin:} 09:00 \quad \textbf{Duración:} 30 min \quad \textbf{Tiempo asignado $T$:} 30 min
+\textbf{Fecha:} 26/11/2026 \quad \textbf{Hora de inicio:} 08:30 \quad \textbf{Hora de fin:} 09:00 \quad \textbf{Duración:} 30 min \quad \textbf{Tiempo asignado $T$:} 30 min
 
 \begin{tabularx}{\linewidth}{|C{0.9cm}|L{3.4cm}|C{1.1cm}|Y|}
 	\hline
@@ -77,12 +77,92 @@
 \textbf{Hoja de campo:} \texttt{hojas\_campo/equipo\_CGHL.jpg}
 
 \clearpage
+
 %============================================================
-% FIN DEL BLOQUE
+% INFORME DEL EQUIPO 2: MPSZ
+%============================================================
+\section{Equipo MPSZ --- Mensajería Publish/Subscribe (MQTT, JMS y AMQP)}
+
+\textbf{Fecha:} 03/12/2026 \quad \textbf{Hora de inicio:} 09:00 \quad \textbf{Hora de fin:} 09:30 \quad \textbf{Duración:} 30 min \quad \textbf{Tiempo asignado $T$:} 30 min
+
+\begin{tabularx}{\linewidth}{|C{0.9cm}|L{3.4cm}|C{1.1cm}|Y|}
+	\hline
+	\rowcolor{uteqBlue}\hdr{D} & \hdr{Dimensión (peso)} & \hdr{Nivel} & \hdr{Evidencia concreta observada} \\
+	\hline
+	D1 & Cumplimiento de la guía (10) & 4 & Cubrieron integralmente la estructura de la exposición con los cuatro integrantes: Luis Zambrano (Pub/Sub y SGRA), Carlos Manotoa (MQTT y CLAB), Nixon Piguave (JMS y RTV) y John Silva (AMQP/RabbitMQ, SSDC e incidente real), cumpliendo con las pruebas locales, comparativa, recomendación y referencias en los 30~min asignados. \\
+	\hline
+	D2 & Fundamentación conceptual (20) & 4 & Explicación técnica precisa y sin confusiones: desacoplamiento y asincronía en Pub/Sub (diap.~3), protocolo ligero MQTT con comodines (\texttt{+}) y niveles QoS~0/1/2 (diap.~6--7), distinción entre JMS como API Java y protocolo de transporte, diferencia entre \emph{Queue} y \emph{Topic} (diap.~9), y el matiz correcto entre AMQP~0-9-1 (\emph{exchange/binding}) y AMQP~1.0 (diap.~12). \\
+	\hline
+	D3 & Desarrollo técnico y demostración (15) & 3 & Presentaron tres pruebas locales bien estructuradas: Mosquitto en tres terminales para SGRA (diap.~4), MQTTX + Mosquitto con QoS~1 en CLAB probando desconexión y reconexión de auditoría (2 $\rightarrow$ 1 $\rightarrow$ 2 recepciones, diap.~8) y Apache Artemis en JMS para RTV con verificación de \texttt{JMSMessageID} (diap.~10). Sin embargo, en JMS solo probaron suscripciones no durables y faltó una demostración ejecutable para AMQP/RabbitMQ y caída de broker. \\
+	\hline
+	D4 & Análisis crítico y recomendación (20) & 4 & Muy buen análisis comparativo entre MQTT, JMS y AMQP frente al SSDC (diap.~13) y recomendación concreta de AMQP con RabbitMQ (colas durables, \emph{ack} manual, cola de fallidos, consumidores idempotentes con \texttt{eventoId}), reconociendo compromisos reales y la necesidad de medir con carga propia (diap.~14). Cerraron conectando el incidente de Google Cloud del 2 de junio de 2019 con despliegues progresivos del broker (diap.~15). \\
+	\hline
+	D5 & Comunicación oral y visual (25) & 4 & Diapositivas limpias, sobrias y con diagramas muy legibles (paleta verde/blanco uniforme), buena transición entre los cuatro bloques y respuestas claras sobre tolerancia a fallos del broker y uso híbrido de REST + JMS en RTV. Solo se observaron detalles menores de diseño (etiqueta \emph{publica evento} pegada al borde en diap.~3 y ausencia de sigla del grupo en portada). \\
+	\hline
+	D6 & Fuentes y créditos (10) & 4 & Excelente respaldo bibliográfico: 22 fuentes formales (diap.~16--19) con artículos científicos recientes (2022--2026) con DOI, estándares oficiales (OASIS MQTT~5.0, AMQP~1.0, Jakarta Messaging~3.1), documentación oficial e informe del incidente de Google Cloud, citadas sistemáticamente en el pie de cada diapositiva. \\
+	\hline
+\end{tabularx}
+
+\textbf{Nota sugerida:}
+\begin{align*}
+	\text{Nota} &= \frac{10 \cdot n_1 + 20 \cdot n_2 + 15 \cdot n_3 + 20 \cdot n_4 + 25 \cdot n_5 + 10 \cdot n_6}{4} \times \frac{10}{100} \\
+	&= \frac{10(4) + 20(4) + 15(3) + 20(4) + 25(4) + 10(4)}{4} \times \frac{10}{100} \\
+	&= \frac{385}{4} \times \frac{10}{100} = 9.625 \approx \mathbf{9.6}
+\end{align*}
+
+\textbf{Fortaleza:} Excelente rigor conceptual y bibliográfico en toda la presentación, destacando la prueba de reconexión con QoS~1 en MQTTX/Mosquitto (diap.~8), la precisión técnica al diferenciar AMQP~0-9-1 de AMQP~1.0 (diap.~12), la recomendación crítica y realista de RabbitMQ para SSDC (diap.~13--14) y la aplicación de las lecciones del incidente real de Google Cloud 2019 (diap.~15).
+
+\textbf{Mejora:} Complementar la recomendación final de AMQP/RabbitMQ con una demostración ejecutable en vivo que muestre el enrutamiento en \texttt{ssdc.eventos}, el uso de \emph{ack} manual y el desvío de un mensaje a la cola de fallidos (DLQ) o la recuperación tras reiniciar el broker, además de probar suscripciones durables en la demo de JMS (diap.~10) e incluir una diapositiva explícita de declaración de uso de inteligencia artificial.
+
+\textbf{Hoja de campo:} \texttt{hojas\_campo/equipo\_MPSZ.jpg} (apuntes base en \texttt{hojas\_campo/apuntes\_equipo\_MPSZ\_PubSub.txt})
+
+\clearpage
+
+%============================================================
+% INFORME DEL EQUIPO 3: CCEG
+%============================================================
+\section{Equipo CCEG --- Servicios web SOAP y REST}
+
+\textbf{Fecha:} 03/12/2026 \quad \textbf{Hora de inicio:} 09:35 \quad \textbf{Hora de fin:} 10:05 \quad \textbf{Duración:} 30 min \quad \textbf{Tiempo asignado $T$:} 30 min
+
+\begin{tabularx}{\linewidth}{|C{0.9cm}|L{3.4cm}|C{1.1cm}|Y|}
+	\hline
+	\rowcolor{uteqBlue}\hdr{D} & \hdr{Dimensión (peso)} & \hdr{Nivel} & \hdr{Evidencia concreta observada} \\
+	\hline
+	D1 & Cumplimiento de la guía (10) & 4 & El equipo (Kevin García, Joseph Calderón y Juliana Emanuel) cubrió los componentes clave de la guía aplicando REST y SOAP a los proyectos del curso (RTV, SGRA, SSDC y CLAB), incorporando análisis CAP/PACELC, pruebas locales, criterio de decisión final, referencias y declaración de uso de IA dentro del tiempo asignado (30~min). \\
+	\hline
+	D2 & Fundamentación conceptual (20) & 4 & Sólida claridad conceptual: uso semántico de códigos HTTP (200, 201, 400, 401, 403 y 404, diap.~4 y~7), arquitectura con bandeja de salida (\emph{outbox}) y proyección de lectura (diap.~3), idempotencia en reintentos \texttt{POST} (diap.~8), contratos WSDL y \texttt{SOAP Fault} (diap.~10--15), y correcta aclaración de que CAP y PACELC describen la arquitectura y no el protocolo REST (diap.~5 y~9). \\
+	\hline
+	D3 & Desarrollo técnico y demostración (15) & 3 & Se presentaron pruebas locales reproducibles en REST con Spring Boot + PostgreSQL en RTV (Kevin García, diap.~4) y en SOAP~1.1 local para CLAB (Juliana Emanuel, \texttt{demos/juliana/}, HTTP~200 vs HTTP~500 con \texttt{SOAP Fault}, diap.~14), además de ejemplos de creación \texttt{POST} (diap.~7). No obstante, el bloque de Joseph Calderón sobre SOAP en SSDC quedó únicamente como escenario hipotético ilustrativo (diap.~10--12), y la idempotencia de \texttt{POST} junto con el manejo de \emph{timeout} solo quedaron propuestos. \\
+	\hline
+	D4 & Análisis crítico y recomendación (20) & 4 & Muy buen criterio de ingeniería sintetizado en reglas claras de diseño: \emph{``informar no equivale a autorizar''} (diap.~5), \emph{``la falta de respuesta no demuestra que el título sea inválido''} (diap.~12) y \emph{``un rechazo no es lo mismo que una caída del servicio''} (diap.~15), junto con una recomendación pragmática de cuándo usar SOAP vs REST y el aprendizaje para el PFC basado en Microsoft Places (diap.~16). \\
+	\hline
+	D5 & Comunicación oral y visual (25) & 4 & Presentación visualmente muy clara, didáctica y bien organizada, con buen ritmo y respuestas coherentes sobre control de acceso en REST e idempotencia. Como detalles menores de edición, la numeración de páginas quedó fija en ``15'' en las diapositivas~17 a~20, la diap.~3 carece de pie de página y en la diap.~10 la etiqueta \emph{respuesta SOAP en XML} se superpone ligeramente sobre la flecha. \\
+	\hline
+	D6 & Fuentes y créditos (10) & 3 & Incluyeron 10 referencias relevantes y bien formateadas (diap.~17--19) con artículos indexados (2023--2026), textos seminales de CAP/PACELC (Gilbert \& Lynch, Abadi) y especificaciones W3C (WSDL~2.0, SOAP~1.2). Sin embargo, faltó registrar la declaración de uso de IA de Joseph Calderón en la diap.~20 y varias diapositivas no mostraron citas visibles al pie. \\
+	\hline
+\end{tabularx}
+
+\textbf{Nota sugerida:}
+\begin{align*}
+	\text{Nota} &= \frac{10 \cdot n_1 + 20 \cdot n_2 + 15 \cdot n_3 + 20 \cdot n_4 + 25 \cdot n_5 + 10 \cdot n_6}{4} \times \frac{10}{100} \\
+	&= \frac{10(4) + 20(4) + 15(3) + 20(4) + 25(4) + 10(3)}{4} \times \frac{10}{100} \\
+	&= \frac{375}{4} \times \frac{10}{100} = 9.375 \approx \mathbf{9.4}
+\end{align*}
+
+\textbf{Fortaleza:} Enfoque muy didáctico y honesto al distinguir en todo momento qué estaba implementado en demo y qué era propuesta futura, sobresaliendo las pruebas locales de Spring Boot + PostgreSQL (control de acceso 200/404/401/403, diap.~4), la validación SOAP~1.1 con \texttt{SOAP Fault} real en CLAB (diap.~14) y la claridad en el análisis CAP/PACELC (diap.~5 y~9).
+
+\textbf{Mejora:} Incorporar una demostración ejecutable también para el escenario SOAP en SSDC (por ejemplo, simulando un \emph{timeout} o \texttt{SOAP Fault} contra un servicio local) e implementar la clave de idempotencia en la demo \texttt{POST} de SGRA para comprobar la prevención de duplicados en vivo. En el cierre, añadir una tabla comparativa directa entre SOAP y REST (carga útil XML/JSON, rendimiento, acoplamiento y seguridad), corregir la numeración repetida (``15'') en las diapositivas finales y completar la declaración de uso de IA de los cuatro integrantes.
+
+\textbf{Hoja de campo:} \texttt{hojas\_campo/equipo\_CCEG.png} (apuntes base en \texttt{hojas\_campo/apuntes\_equipo\_CCEG\_SOAP\_REST.txt})
+
+\clearpage
+%============================================================
+% FIN DE BLOQUES
 %============================================================
 
 \section*{Declaración de uso de inteligencia artificial}
 
-Se utilizó un asistente de inteligencia artificial (Gemini / Antigravity) como apoyo para la redacción formal en \LaTeX{}, corrección de estilo, estructuración de las observaciones en las dimensiones de la rúbrica y verificación del cálculo aritmético de la nota sugerida, a partir de la hoja de campo manuscrita tomada presencialmente por el evaluador durante la exposición (\texttt{hojas\_campo/equipo\_CGHL.jpg}) y los niveles previamente asignados por dimensión. El evaluador revisó y validó el contenido final antes de su publicación en el repositorio.
+Se utilizó un asistente de inteligencia artificial (Gemini / Antigravity) como apoyo para la redacción formal en \LaTeX{}, corrección de estilo, estructuración de las observaciones en las dimensiones de la rúbrica, reconstrucción ordenada de los apuntes de las exposiciones del 03/12/2026 a partir de las presentaciones oficiales expuestas en clase (tras la pérdida del archivo sin guardar del Bloc de notas) y verificación del cálculo aritmético de las notas sugeridas. El evaluador definió los niveles de desempeño por dimensión y revisó manualmente todas las evidencias, fortalezas y mejoras antes de su publicación en el repositorio.
 
 \end{document}

@@ -1,0 +1,27 @@
+Exposicion 1 - Mensajeria Pub/Sub (MQTT, JMS, AMQP)
+Grupo: MPSZ (Luis Zambrano, Carlos Manotoa, Nixon Piguave, John Silva)
+Fecha: 03/12/2026 | 9:00 - 9:30
+
+- Integrante 1 (Luis Zambrano - Pub/Sub y SGRA)
+Explicacion bien clara del problema en SGRA (Angular, Spring Boot, Postgres), cuando se crea una tutoria hay que avisar a notificaciones, auditoria e indicadores.
+Se entendio bien lo del broker y los suscriptores. Hizo prueba local con Mosquitto en 3 terminales (mosquitto_sub y mosquitto_pub) y si llego el mensaje a los dos.
+
+- Integrante 2 (Carlos Manotoa - MQTT y CLAB)
+Buena explicacion de MQTT, por que es ligero para IoT y redes inestables, lo del comodin + y los QoS 0, 1 y 2.
+A nivel practico estuvo muy bien la prueba con MQTTX y Mosquitto para CLAB (clab/fallas/resuelta, QoS 1), desconecto auditoria y cuando se volvio a conectar le llego el mensaje.
+
+- Integrante 3 (Nixon Piguave - JMS y RTV)
+Explico bien que JMS es una API de Java y la diferencia entre Queue y Topic.
+Corrio el ejemplo local con Apache Artemis (rtv.inspecciones.iniciada) y se vio el mismo JMSMessageID en los dos receptores. Eso si, las suscripciones no eran durables, ahi le falto probar desconexion como en MQTT.
+Bien aclarado que en RTV la autorizacion sigue siendo por REST y el broker solo manda el evento.
+
+- Integrante 4 (John Silva - AMQP / RabbitMQ, comparativa y cierre)
+Explico exchange topic, binding y las colas de SSDC (correo, notificaciones, auditoria) y aclaro la diferencia entre AMQP 0-9-1 y 1.0, buen detalle.
+Buena tabla comparando MQTT, JMS y AMQP, y bien justificada la recomendacion de RabbitMQ (colas durables, ack manual, cola de fallidos e idempotencia).
+Muy buen cierre con el fallo real de Google Cloud del 2019 y la idea de no cambiar todos los nodos del broker a la vez.
+
+- Detalles / mejoras
+A nivel de demo me falto ver una prueba en vivo con RabbitMQ/AMQP (que justo es el que recomendaron) o simular que se cae el broker, eso quedo solo explicado.
+En las diapos todo muy limpio y con bastantes fuentes (22 refs bien citadas), solo detallitos chicos: no pusieron lamina de uso de IA, no salia la sigla del grupo en portada y en la diapo 3 un texto roza un poco el cuadro del broker.
+
+De ahi todo excelente, facil arriba de 9 (aprox 9.6).
